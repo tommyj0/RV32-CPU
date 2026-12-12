@@ -6,10 +6,11 @@ module ram #
 (
     parameter RAMAddrWidth = 16,
     parameter RAMWordWidth = 32,
-    parameter INIT_FILE = "ram.mem"
+    parameter INIT_FILE = "mem/ram.mem"
 )
 (
     input logic               clk,
+    input logic               en,
     input logic               we_i,
     input logic       [RAMAddrWidth - 1:0]  addr_i, // byte addressed
     input logic       [RAMWordWidth - 1:0]  w_data_i,
@@ -31,9 +32,10 @@ initial $readmemh(INIT_FILE, mem_q);
 
 always@(posedge clk)
 begin
-    if (we_i)
-        mem_q[addr_4b] <= w_data_i;
-    else
-        r_data_q <= mem_q[addr_4b];
+    if (en)
+        if (we_i)
+            mem_q[addr_4b] <= w_data_i;
+        else
+            r_data_q <= mem_q[addr_4b];
 end
 endmodule

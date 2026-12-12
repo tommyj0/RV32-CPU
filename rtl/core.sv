@@ -59,9 +59,10 @@ cpu cpu1 (
 rom #(
     .ROMAddrWidth(ROMAddrWidth),
     .ROMWordWidth(ROMDataWidth),
-    .INIT_FILE("rom.mem")
+    .INIT_FILE("mem/rom.mem")
 ) rom1 (
     .clk(clk),
+    .en(1'b1),
     .addr_i(rom_addr[ROMAddrWidth - 1:0]),
     .r_data_o(rom_rdata_q)
 );
@@ -70,9 +71,10 @@ rom #(
 ram #(
     .RAMAddrWidth(RAMAddrWidth),
     .RAMWordWidth(RAMDataWidth),
-    .INIT_FILE("ram.mem")
+    .INIT_FILE("mem/ram.mem")
 ) ram1 (
     .clk(clk),
+    .en(1'b1),
     .we_i(ram_we & ram_access),
     .addr_i(ram_addr[RAMAddrWidth - 1:0]),
     .w_data_i(ram_wdata[RAMDataWidth - 1:0]),

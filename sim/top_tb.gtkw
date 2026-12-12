@@ -1,0 +1,331 @@
+[*]
+[*] GTKWave Analyzer v4.0.0-prealpha (e40ba79) (w)1999-2022 BSI
+[*] Sat Dec 12 17:22:40 2026
+[*]
+[dumpfile] "/home/tommyj/FPGA/RV32-CPU/mem/top_tb.vcd"
+[dumpfile_mtime] "Sat Dec 12 17:22:02 2026"
+[dumpfile_size] 68932642
+[savefile] "/home/tommyj/FPGA/RV32-CPU/sim/top_tb.gtkw"
+[timestart] 49800000
+[size] 1294 736
+[pos] -1 -1
+*-22.421688 58280000 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+[markername] AA
+[markername] BB
+[markername] CC
+[markername] DD
+[markername] EE
+[markername] FF
+[markername] GG
+[markername] HH
+[markername] II
+[markername] JJ
+[markername] KK
+[markername] LL
+[markername] MM
+[markername] NN
+[markername] OO
+[markername] PP
+[markername] QQ
+[markername] RR
+[markername] SS
+[markername] TT
+[markername] UU
+[markername] VV
+[markername] WW
+[markername] XX
+[markername] YY
+[markername] ZZ
+[treeopen] top_tb.
+[treeopen] top_tb.top_inst.core1.
+[treeopen] top_tb.top_inst.core1.cpu1.
+[sst_width] 297
+[signals_width] 142
+[sst_expanded] 1
+[sst_vpaned_height] 289
+@28
+top_tb.top_inst.core1.ram1.clk
+top_tb.top_inst.core1.rst
+@c00200
+-RAM
+@22
+top_tb.top_inst.core1.ram1.addr_4b[7:0]
+top_tb.top_inst.core1.ram1.addr_i[9:0]
+@28
+top_tb.top_inst.core1.ram1.en
+@22
+top_tb.top_inst.core1.ram1.r_data_o[31:0]
+top_tb.top_inst.core1.ram1.r_data_q[31:0]
+top_tb.top_inst.core1.ram1.w_data_i[31:0]
+@28
+top_tb.top_inst.core1.ram1.we_i
+@1401200
+-RAM
+@c00200
+-ROM
+@22
+top_tb.top_inst.core1.rom1.addr_4b[7:0]
+top_tb.top_inst.core1.rom1.addr_i[9:0]
+@28
+top_tb.top_inst.core1.rom1.clk
+top_tb.top_inst.core1.rom1.en
+@22
+top_tb.top_inst.core1.rom1.r_data_o[31:0]
+top_tb.top_inst.core1.rom1.r_data_q[31:0]
+@1401200
+-ROM
+@c00200
+-VGA_MEM
+@22
+top_tb.top_inst.vga_memory1.bus_wdata_i[31:0]
+top_tb.top_inst.vga_memory1.colour_8bit_q[7:0]
+top_tb.top_inst.vga_memory1.colour_in[11:0]
+top_tb.top_inst.vga_memory1.colour_out_o[11:0]
+@28
+top_tb.top_inst.vga_memory1.frame_trig_i
+@22
+top_tb.top_inst.vga_memory1.read_addr[16:0]
+@28
+top_tb.top_inst.vga_memory1.rst
+top_tb.top_inst.vga_memory1.vga_we_i
+@22
+top_tb.top_inst.vga_memory1.write_addr[16:0]
+top_tb.top_inst.vga_memory1.x_i[10:0]
+top_tb.top_inst.vga_memory1.x_write[8:0]
+top_tb.top_inst.vga_memory1.y_i[9:0]
+top_tb.top_inst.vga_memory1.y_write[8:0]
+@1401200
+-VGA_MEM
+@c00200
+-IF
+@22
+top_tb.top_inst.core1.cpu1.u_instr_fetch.Next_PC[31:0]
+top_tb.top_inst.core1.cpu1.u_instr_fetch.PC_branch_mem_if_i[31:0]
+top_tb.top_inst.core1.cpu1.u_instr_fetch.PC_if_id_o[31:0]
+top_tb.top_inst.core1.cpu1.u_instr_fetch.PC_if_id_q[31:0]
+top_tb.top_inst.core1.cpu1.u_instr_fetch.PC_q[31:0]
+@28
+top_tb.top_inst.core1.cpu1.u_instr_fetch.branch_mem_if_i
+top_tb.top_inst.core1.cpu1.u_instr_fetch.stall_i
+@1401200
+-IF
+@c00200
+-DECODE
+@420
+top_tb.top_inst.core1.cpu1.u_decode.JUMPS_BUF_LEN
+@22
+top_tb.top_inst.core1.cpu1.u_decode.Next_imm[31:0]
+@28
+top_tb.top_inst.core1.cpu1.u_decode.Next_stall
+@22
+top_tb.top_inst.core1.cpu1.u_decode.PC_id_exe_o[31:0]
+top_tb.top_inst.core1.cpu1.u_decode.PC_id_exe_q[31:0]
+top_tb.top_inst.core1.cpu1.u_decode.PC_if_id_i[31:0]
+@420
+top_tb.top_inst.core1.cpu1.u_decode.STALL_INSTRUCTION
+top_tb.top_inst.core1.cpu1.u_decode.WRITTEN_REGS_BUF_LEN
+@28
+top_tb.top_inst.core1.cpu1.u_decode.clk
+top_tb.top_inst.core1.cpu1.u_decode.ctrl_alu_op_id_exe_next[1:0]
+top_tb.top_inst.core1.cpu1.u_decode.ctrl_alu_op_id_exe_o[1:0]
+top_tb.top_inst.core1.cpu1.u_decode.ctrl_alu_op_id_exe_q[1:0]
+top_tb.top_inst.core1.cpu1.u_decode.ctrl_alu_src_id_exe_next[0]
+top_tb.top_inst.core1.cpu1.u_decode.ctrl_alu_src_id_exe_o[0]
+top_tb.top_inst.core1.cpu1.u_decode.ctrl_alu_src_id_exe_q
+top_tb.top_inst.core1.cpu1.u_decode.ctrl_branch_id_exe_next[0]
+top_tb.top_inst.core1.cpu1.u_decode.ctrl_branch_id_exe_o[0]
+top_tb.top_inst.core1.cpu1.u_decode.ctrl_branch_id_exe_q
+top_tb.top_inst.core1.cpu1.u_decode.ctrl_mem_read_id_exe_next[0]
+top_tb.top_inst.core1.cpu1.u_decode.ctrl_mem_read_id_exe_o[0]
+top_tb.top_inst.core1.cpu1.u_decode.ctrl_mem_read_id_exe_q
+top_tb.top_inst.core1.cpu1.u_decode.ctrl_mem_to_reg_id_exe_next[0]
+top_tb.top_inst.core1.cpu1.u_decode.ctrl_mem_to_reg_id_exe_o[0]
+top_tb.top_inst.core1.cpu1.u_decode.ctrl_mem_to_reg_id_exe_q
+top_tb.top_inst.core1.cpu1.u_decode.ctrl_mem_write_id_exe_next[0]
+top_tb.top_inst.core1.cpu1.u_decode.ctrl_mem_write_id_exe_o[0]
+top_tb.top_inst.core1.cpu1.u_decode.ctrl_mem_write_id_exe_q
+top_tb.top_inst.core1.cpu1.u_decode.ctrl_write_reg_id_exe_next[0]
+top_tb.top_inst.core1.cpu1.u_decode.ctrl_write_reg_id_exe_o[0]
+top_tb.top_inst.core1.cpu1.u_decode.ctrl_write_reg_id_exe_q
+top_tb.top_inst.core1.cpu1.u_decode.funct3_i[2:0]
+top_tb.top_inst.core1.cpu1.u_decode.funct3_id_exe_o[2:0]
+top_tb.top_inst.core1.cpu1.u_decode.funct3_id_exe_q[2:0]
+top_tb.top_inst.core1.cpu1.u_decode.funct7_5_id_exe_o[0]
+top_tb.top_inst.core1.cpu1.u_decode.funct7_5_id_exe_q
+@420
+top_tb.top_inst.core1.cpu1.u_decode.i
+@22
+top_tb.top_inst.core1.cpu1.u_decode.imm_id_exe_o[31:0]
+top_tb.top_inst.core1.cpu1.u_decode.imm_id_exe_q[31:0]
+top_tb.top_inst.core1.cpu1.u_decode.in_instruction[31:0]
+top_tb.top_inst.core1.cpu1.u_decode.in_read_reg1[4:0]
+top_tb.top_inst.core1.cpu1.u_decode.in_read_reg2[4:0]
+top_tb.top_inst.core1.cpu1.u_decode.instr_if_id_i[31:0]
+@420
+top_tb.top_inst.core1.cpu1.u_decode.j
+top_tb.top_inst.core1.cpu1.u_decode.k
+@22
+top_tb.top_inst.core1.cpu1.u_decode.opcode_i[6:0]
+@28
+top_tb.top_inst.core1.cpu1.u_decode.out_funct3[2:0]
+@22
+top_tb.top_inst.core1.cpu1.u_decode.out_instruction[31:0]
+top_tb.top_inst.core1.cpu1.u_decode.out_opcode[6:0]
+top_tb.top_inst.core1.cpu1.u_decode.out_rd[4:0]
+top_tb.top_inst.core1.cpu1.u_decode.out_rs1[4:0]
+top_tb.top_inst.core1.cpu1.u_decode.out_rs2[4:0]
+top_tb.top_inst.core1.cpu1.u_decode.rd[4:0]
+top_tb.top_inst.core1.cpu1.u_decode.read_data1[31:0]
+top_tb.top_inst.core1.cpu1.u_decode.read_data2[31:0]
+top_tb.top_inst.core1.cpu1.u_decode.read_reg1_i[4:0]
+top_tb.top_inst.core1.cpu1.u_decode.read_reg2_i[4:0]
+top_tb.top_inst.core1.cpu1.u_decode.rs1[4:0]
+top_tb.top_inst.core1.cpu1.u_decode.rs1_id_exe_o[31:0]
+top_tb.top_inst.core1.cpu1.u_decode.rs1_id_exe_q[31:0]
+top_tb.top_inst.core1.cpu1.u_decode.rs2[4:0]
+top_tb.top_inst.core1.cpu1.u_decode.rs2_id_exe_o[31:0]
+top_tb.top_inst.core1.cpu1.u_decode.rs2_id_exe_q[31:0]
+@28
+top_tb.top_inst.core1.cpu1.u_decode.rst
+top_tb.top_inst.core1.cpu1.u_decode.stall_out_o[0]
+top_tb.top_inst.core1.cpu1.u_decode.stall_out_q
+top_tb.top_inst.core1.cpu1.u_decode.u_control_unit.alu_op_o[1:0]
+top_tb.top_inst.core1.cpu1.u_decode.u_control_unit.alu_src_o
+top_tb.top_inst.core1.cpu1.u_decode.u_control_unit.branch_o
+top_tb.top_inst.core1.cpu1.u_decode.u_control_unit.mem_read_o
+top_tb.top_inst.core1.cpu1.u_decode.u_control_unit.mem_to_reg_o
+top_tb.top_inst.core1.cpu1.u_decode.u_control_unit.mem_write_o
+@22
+top_tb.top_inst.core1.cpu1.u_decode.u_control_unit.opcode_i[6:0]
+@28
+top_tb.top_inst.core1.cpu1.u_decode.u_control_unit.reg_write_o
+top_tb.top_inst.core1.cpu1.u_decode.u_reg_file.clk
+@22
+top_tb.top_inst.core1.cpu1.u_decode.u_reg_file.read_data1_o[31:0]
+top_tb.top_inst.core1.cpu1.u_decode.u_reg_file.read_data2_o[31:0]
+top_tb.top_inst.core1.cpu1.u_decode.u_reg_file.read_reg1_i[4:0]
+top_tb.top_inst.core1.cpu1.u_decode.u_reg_file.read_reg2_i[4:0]
+top_tb.top_inst.core1.cpu1.u_decode.u_reg_file.write_data_i[31:0]
+@28
+top_tb.top_inst.core1.cpu1.u_decode.u_reg_file.write_reg_enable_i
+@22
+top_tb.top_inst.core1.cpu1.u_decode.u_reg_file.write_reg_i[4:0]
+top_tb.top_inst.core1.cpu1.u_decode.write_data_wb_id_i[31:0]
+@28
+top_tb.top_inst.core1.cpu1.u_decode.write_reg_enable_wb_id_i
+@22
+top_tb.top_inst.core1.cpu1.u_decode.write_reg_id_exe_o[4:0]
+top_tb.top_inst.core1.cpu1.u_decode.write_reg_id_exe_q[4:0]
+top_tb.top_inst.core1.cpu1.u_decode.write_reg_wb_id_i[4:0]
+@1401200
+-DECODE
+@c00200
+-EXE
+@22
+top_tb.top_inst.core1.cpu1.u_execute.Next_PC_sum[31:0]
+top_tb.top_inst.core1.cpu1.u_execute.Next_alu_result[31:0]
+@28
+top_tb.top_inst.core1.cpu1.u_execute.Next_zero
+@22
+top_tb.top_inst.core1.cpu1.u_execute.PC_branch_exe_mem_o[31:0]
+top_tb.top_inst.core1.cpu1.u_execute.PC_branch_exe_mem_q[31:0]
+top_tb.top_inst.core1.cpu1.u_execute.PC_id_exe_i[31:0]
+top_tb.top_inst.core1.cpu1.u_execute.alu_ctrl[3:0]
+top_tb.top_inst.core1.cpu1.u_execute.alu_in1[31:0]
+top_tb.top_inst.core1.cpu1.u_execute.alu_in2[31:0]
+top_tb.top_inst.core1.cpu1.u_execute.alu_result_exe_mem_o[31:0]
+top_tb.top_inst.core1.cpu1.u_execute.alu_result_exe_mem_q[31:0]
+@28
+top_tb.top_inst.core1.cpu1.u_execute.clk
+top_tb.top_inst.core1.cpu1.u_execute.ctrl_alu_op_id_exe_i[1:0]
+top_tb.top_inst.core1.cpu1.u_execute.ctrl_alu_src_id_exe_i
+top_tb.top_inst.core1.cpu1.u_execute.ctrl_branch_exe_mem_o[0]
+top_tb.top_inst.core1.cpu1.u_execute.ctrl_branch_exe_mem_q
+top_tb.top_inst.core1.cpu1.u_execute.ctrl_branch_id_exe_i[0]
+top_tb.top_inst.core1.cpu1.u_execute.ctrl_mem_read_exe_mem_o[0]
+top_tb.top_inst.core1.cpu1.u_execute.ctrl_mem_read_exe_mem_q
+top_tb.top_inst.core1.cpu1.u_execute.ctrl_mem_read_id_exe_i[0]
+top_tb.top_inst.core1.cpu1.u_execute.ctrl_mem_to_reg_exe_mem_o[0]
+top_tb.top_inst.core1.cpu1.u_execute.ctrl_mem_to_reg_exe_mem_q
+top_tb.top_inst.core1.cpu1.u_execute.ctrl_mem_to_reg_id_exe_i[0]
+top_tb.top_inst.core1.cpu1.u_execute.ctrl_mem_write_exe_mem_o[0]
+top_tb.top_inst.core1.cpu1.u_execute.ctrl_mem_write_exe_mem_q
+top_tb.top_inst.core1.cpu1.u_execute.ctrl_mem_write_id_exe_i[0]
+top_tb.top_inst.core1.cpu1.u_execute.ctrl_write_reg_exe_mem_o[0]
+top_tb.top_inst.core1.cpu1.u_execute.ctrl_write_reg_exe_mem_q
+top_tb.top_inst.core1.cpu1.u_execute.ctrl_write_reg_id_exe_i[0]
+top_tb.top_inst.core1.cpu1.u_execute.funct3_id_exe_i[2:0]
+top_tb.top_inst.core1.cpu1.u_execute.funct7_5_id_exe_i[0]
+@22
+top_tb.top_inst.core1.cpu1.u_execute.imm_id_exe_i[31:0]
+top_tb.top_inst.core1.cpu1.u_execute.rs1_id_exe_i[31:0]
+top_tb.top_inst.core1.cpu1.u_execute.rs2_exe_mem_o[31:0]
+top_tb.top_inst.core1.cpu1.u_execute.rs2_exe_mem_q[31:0]
+top_tb.top_inst.core1.cpu1.u_execute.rs2_id_exe_i[31:0]
+@28
+top_tb.top_inst.core1.cpu1.u_execute.rst
+@22
+top_tb.top_inst.core1.cpu1.u_execute.u_alu.alu_op_i[3:0]
+top_tb.top_inst.core1.cpu1.u_execute.u_alu.alu_result_o[31:0]
+top_tb.top_inst.core1.cpu1.u_execute.u_alu.in1_i[31:0]
+top_tb.top_inst.core1.cpu1.u_execute.u_alu.in2_i[31:0]
+@28
+top_tb.top_inst.core1.cpu1.u_execute.u_alu.overflow_o
+top_tb.top_inst.core1.cpu1.u_execute.u_alu.zero_o
+@22
+top_tb.top_inst.core1.cpu1.u_execute.u_alu_control.alu_ctrl_o[3:0]
+@28
+top_tb.top_inst.core1.cpu1.u_execute.u_alu_control.ctrl_alu_op_i[1:0]
+top_tb.top_inst.core1.cpu1.u_execute.u_alu_control.funct3_i[2:0]
+top_tb.top_inst.core1.cpu1.u_execute.u_alu_control.funct7_5_i[0]
+@22
+top_tb.top_inst.core1.cpu1.u_execute.write_reg_exe_mem_o[4:0]
+top_tb.top_inst.core1.cpu1.u_execute.write_reg_exe_mem_q[4:0]
+top_tb.top_inst.core1.cpu1.u_execute.write_reg_id_exe_i[4:0]
+@28
+top_tb.top_inst.core1.cpu1.u_execute.zero_exe_mem_o
+top_tb.top_inst.core1.cpu1.u_execute.zero_exe_mem_q
+@1401200
+-EXE
+@c00200
+-MEM_ACCESS
+@420
+top_tb.top_inst.core1.cpu1.u_mem_access.AddrWidth
+top_tb.top_inst.core1.cpu1.u_mem_access.DataWidth
+@22
+top_tb.top_inst.core1.cpu1.u_mem_access.alu_out_exe_mem_i[31:0]
+@28
+top_tb.top_inst.core1.cpu1.u_mem_access.ctrl_branch_exe_mem_i
+top_tb.top_inst.core1.cpu1.u_mem_access.ctrl_branch_mem_wb_o
+top_tb.top_inst.core1.cpu1.u_mem_access.ctrl_branch_mem_wb_q
+top_tb.top_inst.core1.cpu1.u_mem_access.ctrl_mem_read_exe_mem_i
+top_tb.top_inst.core1.cpu1.u_mem_access.ctrl_mem_to_reg_exe_mem_i
+top_tb.top_inst.core1.cpu1.u_mem_access.ctrl_mem_to_reg_mem_wb_o
+top_tb.top_inst.core1.cpu1.u_mem_access.ctrl_mem_to_reg_mem_wb_q
+top_tb.top_inst.core1.cpu1.u_mem_access.ctrl_write_reg_exe_mem_i
+top_tb.top_inst.core1.cpu1.u_mem_access.ctrl_write_reg_mem_wb_o
+top_tb.top_inst.core1.cpu1.u_mem_access.ctrl_write_reg_mem_wb_q
+@22
+top_tb.top_inst.core1.cpu1.u_mem_access.reg_out_mem_wb_o[31:0]
+top_tb.top_inst.core1.cpu1.u_mem_access.reg_out_mem_wb_q[31:0]
+top_tb.top_inst.core1.cpu1.u_mem_access.write_reg_exe_mem_i[4:0]
+top_tb.top_inst.core1.cpu1.u_mem_access.write_reg_mem_wb_o[4:0]
+top_tb.top_inst.core1.cpu1.u_mem_access.write_reg_mem_wb_q[4:0]
+@1401200
+-MEM_ACCESS
+@c00200
+-WB
+@28
+top_tb.top_inst.core1.cpu1.u_write_back.ctrl_mem_to_reg_mem_wb_i
+top_tb.top_inst.core1.cpu1.u_write_back.ctrl_write_reg_mem_wb_i
+top_tb.top_inst.core1.cpu1.u_write_back.ctrl_write_reg_wb_id_o[0]
+@22
+top_tb.top_inst.core1.cpu1.u_write_back.r_data_mem_wb_i[31:0]
+top_tb.top_inst.core1.cpu1.u_write_back.reg_out_mem_wb_i[31:0]
+top_tb.top_inst.core1.cpu1.u_write_back.write_data_wb_id_o[31:0]
+top_tb.top_inst.core1.cpu1.u_write_back.write_reg_mem_wb_i[4:0]
+top_tb.top_inst.core1.cpu1.u_write_back.write_reg_wb_id_o[4:0]
+@1401200
+-WB
+[pattern_trace] 1
+[pattern_trace] 0

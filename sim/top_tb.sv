@@ -20,6 +20,11 @@ top top_inst (
 );
 
 initial begin
+    $dumpfile("top_tb.vcd");
+    $dumpvars(0, top_tb);
+end
+
+initial begin
     clk = 0;
     forever #5 clk = ~clk;
 end
@@ -34,7 +39,7 @@ initial begin
 
     // Finish simulation after some time
     #1000000;
-    // $finish;
+    $finish;
 end
 
 endmodule

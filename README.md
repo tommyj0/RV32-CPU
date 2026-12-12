@@ -8,7 +8,7 @@ Simple RV32 core targetted for the Xilinx Basys3 FPGA. The aim is to have a ligh
 
 ## Requirements
 
-- Vivado: 2024.2 is used here, most recent builds should work
+- [OSS CAD Suite](https://github.com/YosysHQ/oss-cad-suite-build) for the open-source HDL flow
 
 - riscv C compiler: riscv64-unknown-elf-gcc
 
@@ -38,9 +38,31 @@ Tests are stored in `fw/test/`, while reusable firmware functions are stored in 
 
 ### FPGA
 
-- Include all sources in Vivado (including memory files)
+The scripts target the Basys 3's `xc7a35tcpg236-1`. Initialise submodules and
+install the pinned Linux x64 OSS CAD Suite release:
 
-- Generate bistream as usual
+```sh
+git submodule update --init --recursive
+./scripts/install-oss-cad-suite.sh
+./scripts/check-tools.sh
+```
+
+The suite is installed outside Git tracking at `ext/oss-cad-suite`; scripts
+prefer it automatically. Set `OSS_CAD_SUITE` to use a different installation.
+
+Useful commands are:
+
+```sh
+./scripts/build-fw.sh vga_test  # firmware and memory images
+./scripts/sim.sh top_tb         # Icarus simulation
+./scripts/lint.sh               # Verilator lint
+./scripts/synth.sh              # Yosys synthesis, produces build/top.json
+./scripts/bitstream.sh          # nextpnr-xilinx + Project X-Ray bitstream
+./scripts/program.sh            # configure a connected Basys 3
+```
+
+`bitstream.sh` needs the XC7 chip database from the suite/Project X-Ray. Set
+`CHIPDB` explicitly if it is not exported by your OSS CAD Suite environment.
 
 
 
