@@ -4,7 +4,7 @@
 
 > This project is still a WIP. Gradually adding functionality...
 
-Simple RV32 core targetted for the Xilinx Basys3 FPGA. The aim is to have a lightweight core that complies with rv32i. Following that it should be able to use custom peripherals such as a mouse driver and VGA driver. The firmware is written in C99.
+Simple RV32 core targetted at the Xilinx Basys3 FPGA. The aim is to have a lightweight core that complies with rv32i. Following that it should be able to use custom peripherals such as a mouse driver and VGA driver. The firmware is written in C99.
 
 ## Requirements
 

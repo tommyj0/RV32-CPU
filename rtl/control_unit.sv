@@ -91,13 +91,13 @@ begin
         end
         default:
         begin
-            branch_o = 'b0;
-            mem_read_o = 'b0;
-            mem_to_reg_o = 'b0;
-            alu_op_o = 'b0;
-            mem_write_o = 'b0;
-            alu_src_o = 'b0;
-            reg_write_o = 'b0;
+            branch_o = 'X;
+            mem_read_o = 'X;
+            mem_to_reg_o = 'X;
+            alu_op_o = 'X;
+            mem_write_o = 'X;
+            alu_src_o = 'X;
+            reg_write_o = 'X;
         end
     endcase
 end

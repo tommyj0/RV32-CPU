@@ -23,11 +23,8 @@ begin
     `ALU_OP_BEQ: alu_ctrl_o = `SUB;
     `ALU_OP_MEM: alu_ctrl_o = `ADD;
     default:
-      alu_ctrl_o = `ADD;
+      alu_ctrl_o = 'X;
   endcase
-    
-
-
 end
 
 endmodule

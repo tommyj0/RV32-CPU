@@ -30,7 +30,7 @@ overflow_o = 1'b0;
         // `MUL: {overflow,alu_result} = in1_i * in2_i;
         // `DIV: {overflow,alu_result} = in1_i / in2_i;
         // `REM: {overflow,alu_result} = in1_i % in2_i;
-        default: alu_result_o = in1_i;
+        default: alu_result_o = 'X;
     endcase
 end
 endmodule

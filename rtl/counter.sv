@@ -4,24 +4,17 @@
 //////////////////////////////////////////////////////////////////////////////////
 
 
-module counter(
-    clk,
-    en_i,
-    rst,
-    count_o,
-    trig_o
-    );
-    
-    
-parameter WIDTH = 4;
-parameter MAX = 9;
+module counter #(
+    parameter WIDTH = 4,
+    parameter MAX = 9
+)(
+    input logic clk,
+    input logic en_i,
+    input logic rst,
 
-input logic clk;
-input logic en_i;
-input logic rst;
-
-output logic [WIDTH - 1:0] count_o;
-output logic trig_o;
+    output logic [WIDTH - 1:0] count_o,
+    output logic trig_o
+);
 
 logic [WIDTH - 1:0] count_q;
 logic trig_q;

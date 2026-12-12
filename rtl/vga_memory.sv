@@ -45,7 +45,7 @@ module vga_memory #
     input logic [31:0] bus_wdata_i, 
     input logic        vga_we_i,
     input logic frame_trig_i,   
-    output logic [11:0] colour_out_o
+    output logic [OUTPUT_COLOUR_BITS - 1:0] colour_out_o
     );
 
 logic [$clog2(DISPLAY_WIDTH)-1:0] x_write;

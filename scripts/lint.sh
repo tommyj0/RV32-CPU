@@ -8,4 +8,4 @@ prepare_build_dirs
 mapfile -t sources < <(rtl_sources)
 
 verilator --lint-only --sv --top-module top -Wall -Wno-fatal \
-    -I"$ROOT_DIR/rtl/headers" -I"$MEM_DIR" "${sources[@]}"
+    -I"$ROOT_DIR/rtl/headers" -I"$MEM_DIR" "${sources[@]}" >> lint.log

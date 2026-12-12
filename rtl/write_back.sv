@@ -21,7 +21,7 @@
 
 
 module write_back(
-    input logic clk,
+    // input logic clk,
     input logic       [31:0]  r_data_mem_wb_i,
     input logic       [31:0]  reg_out_mem_wb_i,
     input logic       [4:0]   write_reg_mem_wb_i,

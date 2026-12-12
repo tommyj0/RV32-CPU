@@ -30,7 +30,7 @@ logic [31:0] instr_if_id_i;
 // Declare it before its first use to avoid creating an implicit net.
 logic        stall_id;
 
-// Instruction Fetch instanciation
+// Instruction Fetch instantiation
 instr_fetch u_instr_fetch(
     .clk(clk),
     .rst(rst),
@@ -67,7 +67,7 @@ logic [0:0]    ctrl_write_reg_id_exe_q; // finish at id
 logic [2:0]    funct3_id_exe_q;
 logic [0:0]    funct7_5_id_exe_q;
 
-// Decode instanciation
+// Decode instantiation
 decode u_decode(
     .clk(clk),
     .rst(rst),
@@ -108,7 +108,7 @@ logic [0:0]    ctrl_mem_write_exe_mem_q; // finish at mem_q
 logic [0:0]    ctrl_write_reg_exe_mem_q; // finish at id
 
 
-// Execute instanciation
+// Execute instantiation
 execute u_execute(
     // inputs
     .clk(clk),
@@ -150,7 +150,7 @@ logic [4:0]  write_reg_mem_wb_q;
 logic [0:0]    ctrl_mem_to_reg_mem_wb_q; // finish at wb
 logic [0:0]    ctrl_write_reg_mem_wb_q; // finish at id
 
-// Memory Access instanciation
+// Memory Access instantiation
 mem_access u_mem_access(
     // INPUTS
     .clk(clk),
@@ -180,10 +180,10 @@ assign ram_we_o = ctrl_mem_write_exe_mem_q;
 assign ram_wdata_o = rs2_exe_mem_q;
 
 
-// write back instanciation
+// write back instantiation
 write_back u_write_back(
     // inputs
-    .clk(clk),
+    // .clk(clk),
     .r_data_mem_wb_i(r_data_mem_wb_i),
     .reg_out_mem_wb_i(reg_out_mem_wb_q),
     .write_reg_mem_wb_i(write_reg_mem_wb_q),
