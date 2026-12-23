@@ -40,14 +40,20 @@ run_test(uint32_t test_number)
   }
 }
 
+// Draws one green (pass) or red (fail) pixel per test; returns the number
+// of failures (reported as the simulation exit code by crt0).
 int
 main()
 {
   display_t test_display;
-  vga_display_init(&test_display, 400, 300, 1);
+  int failures = 0;
+  if (vga_display_init(&test_display, VGA_FB_WIDTH, VGA_FB_HEIGHT, 1) != 0)
+    return 100;
 
   for (uint32_t test_number = 0; test_number < TEST_COUNT; test_number++) {
-    uint32_t colour = run_test(test_number) ? PASS_COLOUR : FAIL_COLOUR;
-    vga_draw_single_pixel(test_number, 0, colour);
+    int pass = run_test(test_number);
+    failures += !pass;
+    vga_draw_single_pixel(test_number, 0, pass ? PASS_COLOUR : FAIL_COLOUR);
   }
+  return failures;
 }

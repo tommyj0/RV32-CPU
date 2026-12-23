@@ -69,7 +69,8 @@ logic [INPUT_COLOUR_BITS - 1:0] colour_8bit_q;
 assign colour_out_o = {colour_8bit_q[7:5], 1'b0, colour_8bit_q[4:2], 1'b0, colour_8bit_q[1:0], 2'b0};
 
 always@(posedge clk) begin
-    if (vga_we_i) begin
+    // drop writes outside the frame buffer instead of aliasing into it
+    if (vga_we_i && x_write < DISPLAY_WIDTH && y_write < DISPLAY_HEIGHT) begin
       frame_buffer_q[write_addr] <= colour_in[INPUT_COLOUR_BITS - 1:0];
     end
     colour_8bit_q <= frame_buffer_q[read_addr];

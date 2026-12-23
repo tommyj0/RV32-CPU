@@ -11,22 +11,26 @@ module alu(
     output logic overflow_o
 );
 
+// RV32 shifts use only the low 5 bits of the shift amount
+logic [4:0] shamt;
+assign shamt = in2_i[4:0];
+
 assign zero_o = (alu_result_o == 'h0);
 
 always@(*)
 begin
-overflow_o = 1'b0;
+    overflow_o = 1'b0;
     case(alu_op_i)
-        `ADD: {overflow_o,alu_result_o} = in1_i + in2_i;
-        `SUB: {overflow_o,alu_result_o} = in1_i - in2_i;
-        `AND: {overflow_o,alu_result_o} = in1_i & in2_i;   
-        `OR:  {overflow_o,alu_result_o} = in1_i | in2_i;
-        `XOR: {overflow_o,alu_result_o} = in1_i ^ in2_i;
-        `SLL: {overflow_o,alu_result_o} = in1_i << in2_i;
-        `SRL: {overflow_o,alu_result_o} = in1_i >> in2_i;
-        `SRA: {overflow_o,alu_result_o} = in1_i >>> in2_i;
-        `SLT: alu_result_o = in1_i < in2_i ? 'b1 : 'b0;
-        `SLTU: alu_result_o = in1_i < in2_i ? 'b1 : 'b0;
+        `ADD:  {overflow_o,alu_result_o} = {1'b0, in1_i} + {1'b0, in2_i};
+        `SUB:  {overflow_o,alu_result_o} = {1'b0, in1_i} - {1'b0, in2_i};
+        `AND:  alu_result_o = in1_i & in2_i;
+        `OR:   alu_result_o = in1_i | in2_i;
+        `XOR:  alu_result_o = in1_i ^ in2_i;
+        `SLL:  alu_result_o = in1_i << shamt;
+        `SRL:  alu_result_o = in1_i >> shamt;
+        `SRA:  alu_result_o = $signed(in1_i) >>> shamt;
+        `SLT:  alu_result_o = ($signed(in1_i) < $signed(in2_i)) ? 32'd1 : 32'd0;
+        `SLTU: alu_result_o = (in1_i < in2_i) ? 32'd1 : 32'd0;
         // `MUL: {overflow,alu_result} = in1_i * in2_i;
         // `DIV: {overflow,alu_result} = in1_i / in2_i;
         // `REM: {overflow,alu_result} = in1_i % in2_i;

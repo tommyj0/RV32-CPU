@@ -18,8 +18,8 @@ elf="$firmware_build/rvcpu"
 riscv64-unknown-elf-objdump -d "$elf" > "$BUILD_DIR/rom.dis"
 riscv64-unknown-elf-objcopy -O binary "$elf" "$BUILD_DIR/rom.bin"
 xxd -p "$BUILD_DIR/rom.bin" > "$MEM_DIR/rom.mem"
-python3 "$SCRIPT_DIR/line_break.py" --depth 256 "$MEM_DIR/rom.mem"
+python3 "$SCRIPT_DIR/line_break.py" --depth 4096 "$MEM_DIR/rom.mem"
 
-# The core currently exposes a 1 KiB-word RAM.  Give it a deterministic image.
-printf '00000000\n%.0s' {1..256} > "$MEM_DIR/ram.mem"
+# 16 KiB RAM (4096 words), zero-initialised; .data is copied in by crt0.
+printf '00000000\n%.0s' {1..4096} > "$MEM_DIR/ram.mem"
 echo "Firmware '$test_name' built; memory images are in $MEM_DIR"

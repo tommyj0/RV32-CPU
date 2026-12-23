@@ -1,0 +1,55 @@
+# Formal verification of every pipeline stage and of the whole CPU.
+# Checkers: formal/checkers.sv (bound to the RTL), spec: formal/rv32_spec_pkg.sv.
+# Run with scripts/formal.sh, or: sby -f formal/stages.sby <task>
+#
+# <stage>        unbounded proof (k-induction) of the stage's checker
+# <stage>_cover  the stage's cover points are reachable under its assumptions
+#                (guards against vacuous proofs)
+# cpu            bounded check of any program against the ISA model
+# cpu_cover      cpu-level reachability
+
+[tasks]
+fetch              prove
+fetch_queue        prove
+issue              prove
+reg_file           prove
+execute            prove
+mem_access         prove
+write_back         prove
+fetch_cover        cover
+fetch_queue_cover  cover
+issue_cover        cover
+reg_file_cover     cover
+execute_cover      cover
+mem_access_cover   cover
+write_back_cover   cover
+cpu                bmc
+cpu_cover          cover cpu_level
+
+[options]
+prove: mode prove
+prove: depth 4
+bmc:   mode bmc
+bmc:   depth 10
+cover: mode cover
+cover: depth 8
+cpu_level: depth 14
+
+[engines]
+smtbmc bitwuzla
+
+[script]
+--pycode-begin--
+top = (task or "").removesuffix("_cover")
+output("plugin -i slang")
+output(f"read_slang -DFORMAL -DFV_TOP={top} -Irtl/headers --top {top} "
+       "formal/rv32_spec_pkg.sv rtl/*.sv formal/checkers.sv")
+output(f"prep -top {top}")
+if top == "cpu":
+    output("memory_map")   # register files as flops: far faster than SMT arrays
+--pycode-end--
+
+[files]
+rtl ../rtl
+formal/rv32_spec_pkg.sv rv32_spec_pkg.sv
+formal/checkers.sv checkers.sv

@@ -1,40 +1,44 @@
 ENTRY(_start)
-/* STARTUP("crt0.s") */
 
-
+/* Sizes must match ROMAddrWidth / RAMAddrWidth in rtl/core.sv (2^14 bytes). */
 MEMORY
 {
-  ROM : ORIGIN = 0, LENGTH = 64k
-  RAM : ORIGIN = 0x40000000, LENGTH = 64k
+  ROM : ORIGIN = 0x00000000, LENGTH = 16K
+  RAM : ORIGIN = 0x40000000, LENGTH = 16K
 }
 
-
-REGION_ALIAS("REGION_TEXT", ROM);
-REGION_ALIAS("REGION_RODATA", ROM);
-REGION_ALIAS("REGION_DATA", RAM);
-REGION_ALIAS("REGION_BSS", RAM);
-
 SECTIONS
+{
+  .text :
   {
-    .text :
-      {
-        *crt0.s.o(.text)
-        *(.text)
-      } > REGION_TEXT
-    .rodata :
-      {
-        *(.rodata)
-        rodata_end = .;
-      } > REGION_RODATA
-    .data : AT (rodata_end)
-      {
-        data_start = .;
-        *(.data)
-      } > REGION_DATA
-    data_size = SIZEOF(.data);
-    data_load_start = LOADADDR(.data);
-    .bss :
-      {
-        *(.bss)
-      } > REGION_BSS
-  }
+    *crt0.s.o(.text)
+    *(.text .text.*)
+  } > ROM
+
+  .rodata :
+  {
+    *(.rodata .rodata.* .srodata .srodata.*)
+    . = ALIGN(4);
+  } > ROM
+
+  /* .data runs from RAM; its initial values are stored in ROM after .rodata
+     and copied by crt0 */
+  .data : ALIGN(4)
+  {
+    _data_start = .;
+    *(.data .data.* .sdata .sdata.*)
+    . = ALIGN(4);
+    _data_end = .;
+  } > RAM AT > ROM
+  _data_load_start = LOADADDR(.data);
+
+  .bss (NOLOAD) : ALIGN(4)
+  {
+    _bss_start = .;
+    *(.bss .bss.* .sbss .sbss.* COMMON)
+    . = ALIGN(4);
+    _bss_end = .;
+  } > RAM
+
+  _stack_top = ORIGIN(RAM) + LENGTH(RAM);
+}

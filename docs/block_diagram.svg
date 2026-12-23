@@ -1,0 +1,411 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="3236" height="1350" viewBox="0 0 3236 1350" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" fill="#0f172a">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<defs><marker id="a16a34a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker><marker id="a2563eb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker><marker id="a475569" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker><marker id="a64748b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker><marker id="ad97706" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d97706"/></marker></defs>
+<text x="16" y="28" font-size="14" font-weight="bold">RV32-CPU block diagram: module hierarchy and datapath</text>
+<text x="16" y="44" font-size="11" fill="#64748b">Boxes are instance : module (20 modules); dashed boxes are a module's own registers/logic. Arrows are connections labelled driving signals [bits]; dashed = 1 bit.</text>
+<text x="16" y="58" font-size="11" fill="#64748b">Generated from rtl/*.sv (via Yosys) by scripts/gen_block_diagram.py; do not edit. clk/rst not shown.</text>
+<g><title>top</title><rect x="172.4" y="72.0" width="2890.8" height="1222.0" rx="6" fill="#f8fafc" stroke="#64748b" stroke-width="2"/>
+<text x="184.4" y="93.0" text-anchor="start" font-weight="bold">top</text>
+</g>
+<g><title>top/core1</title><rect x="196.4" y="106.0" width="1655.6" height="926.0" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+<text x="208.4" y="127.0" text-anchor="start"><tspan font-weight="bold">core1</tspan><tspan fill="#475569"> : core</tspan></text>
+</g>
+<g><title>top/core1/cpu1</title><rect x="220.4" y="252.0" width="1607.6" height="518.0" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+<text x="232.4" y="273.0" text-anchor="start"><tspan font-weight="bold">cpu1</tspan><tspan fill="#475569"> : cpu</tspan></text>
+</g>
+<g><title>top/core1/cpu1/u_frontend</title><rect x="790.0" y="286.0" width="468.4" height="126.0" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+<text x="802.0" y="307.0" text-anchor="start"><tspan font-weight="bold">u_frontend</tspan><tspan fill="#475569"> : frontend</tspan></text>
+</g>
+<g><title>top/core1/cpu1/u_backend</title><rect x="244.4" y="470.0" width="1559.6" height="262.0" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+<text x="256.4" y="491.0" text-anchor="start"><tspan font-weight="bold">u_backend</tspan><tspan fill="#475569"> : backend</tspan></text>
+</g>
+<g><title>top/core1/cpu1/u_backend/u_issue</title><rect x="268.4" y="511.0" width="454.0" height="176.0" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+<text x="280.4" y="532.0" text-anchor="start"><tspan font-weight="bold">u_issue</tspan><tspan fill="#475569"> : issue</tspan></text>
+</g>
+<g><title>top/core1/cpu1/u_backend/u_execute</title><rect x="792.4" y="504.0" width="439.6" height="190.0" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+<text x="804.4" y="525.0" text-anchor="start"><tspan font-weight="bold">u_execute</tspan><tspan fill="#475569"> : execute</tspan></text>
+</g>
+<g><title>top/vga_driver1</title><rect x="1922.0" y="506.0" width="1117.2" height="126.0" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+<text x="1934.0" y="527.0" text-anchor="start"><tspan font-weight="bold">vga_driver1</tspan><tspan fill="#475569"> : vga_driver</tspan></text>
+</g>
+<path d="M104.8,1117.0 L839.1,1117.0 L839.1,1130.5 L1573.4,1130.5" fill="none" stroke="#475569" stroke-opacity="0.75" stroke-width="2.28" marker-end="url(#a475569)"><title>btns_i -&gt; #logic: 5 bits
+  btns_i (5)</title></path>
+<path d="M1662.2,1117.0 L2398.3,1117.0 L3134.4,1117.0" fill="none" stroke="#64748b" stroke-opacity="0.75" stroke-width="3.20" marker-end="url(#a64748b)"><title>#logic -&gt; led_o: 16 bits
+  led_o (16)</title></path>
+<path d="M1603.0,1144.0 L1603.0,1158.0 L1040.2,1158.0 L1040.2,994.0" fill="none" stroke="#64748b" stroke-opacity="0.75" stroke-width="3.75" marker-end="url(#a64748b)"><title>#logic -&gt; #logic: 32 bits
+  bus_rdata_q (32)</title></path>
+<path d="M1632.6,1144.0 L1632.6,1173.0 L1727.4,1173.0 L1727.4,1202.0" fill="none" stroke="#64748b" stroke-opacity="0.75" stroke-width="1.00" stroke-dasharray="4 3" marker-end="url(#a64748b)"><title>#logic -&gt; vga_memory1: 1 bits
+  vga_we (1)</title></path>
+<path d="M1072.2,976.0 L1322.8,976.0 L1322.8,1117.0 L1573.4,1117.0" fill="none" stroke="#2563eb" stroke-opacity="0.75" stroke-width="2.42" marker-end="url(#a2563eb)"><title>#logic -&gt; #logic: 6 bits
+  bus_be_o (4)
+  bus_re_o (1)
+  bus_we_o (1)</title></path>
+<path d="M1072.2,958.0 L1324.1,958.0 L1324.1,605.7 L1576.0,605.7" fill="none" stroke="#2563eb" stroke-opacity="0.75" stroke-width="3.75" marker-end="url(#a2563eb)"><title>#logic -&gt; u_write_back: 32 bits
+  dmem_rdata (32)</title></path>
+<path d="M1000.2,940.0 L1000.2,911.0 L971.4,911.0 L971.4,882.0" fill="none" stroke="#2563eb" stroke-opacity="0.75" stroke-width="2.10" marker-end="url(#a2563eb)"><title>#logic -&gt; ram1: 4 bits
+  be_i (4)</title></path>
+<path d="M984.4,620.0 L1044.6,620.0 L1044.6,603.7 L1104.8,603.7" fill="none" stroke="#16a34a" stroke-opacity="0.75" stroke-width="4.30" marker-end="url(#a16a34a)"><title>#logic -&gt; u_alu: 64 bits
+  alu_in1 (32)
+  alu_in2 (32)</title></path>
+<path d="M890.3,656.0 L890.3,670.0 L646.8,670.0 L646.8,624.0" fill="none" stroke="#16a34a" stroke-opacity="0.75" stroke-width="2.65" marker-end="url(#a16a34a)"><title>#logic -&gt; #logic: 8 bits
+  write_reg_exe_mem_o (5)
+  ctrl_mem_read_exe_mem_o (1)
+  ctrl_write_reg_exe_mem_o (1)
+  valid_exe_mem_o (1)</title></path>
+<path d="M984.4,638.0 L1143.2,638.0 L1143.2,599.0 L1302.0,599.0" fill="none" stroke="#16a34a" stroke-opacity="0.75" stroke-width="5.22" marker-end="url(#a16a34a)"><title>#logic -&gt; u_mem_access: 204 bits
+  PC_exe_mem_o (32)
+  alu_result_exe_mem_o (32)
+  instr_exe_mem_o (32)
+  next_PC_exe_mem_o (32)
+  rs1_exe_mem_o (32)
+  rs2_exe_mem_o (32)
+  write_reg_exe_mem_o (5)
+  funct3_exe_mem_o (3)
+  ctrl_mem_read_exe_mem_o (1)
+  ctrl_mem_write_exe_mem_o (1)
+  ctrl_write_reg_exe_mem_o (1)
+  valid_exe_mem_o (1)</title></path>
+<path d="M925.6,602.0 L925.6,484.5 L858.0,484.5 L858.0,367.0" fill="none" stroke="#16a34a" stroke-opacity="0.75" stroke-width="3.80" marker-end="url(#a16a34a)"><title>#logic -&gt; u_fetch: 34 bits
+  target (32)
+  resolve_valid_o (1)
+  taken (1)</title></path>
+<path d="M1156.4,617.0 L1156.4,670.0 L913.8,670.0 L913.8,656.0" fill="none" stroke="#16a34a" stroke-opacity="0.75" stroke-width="3.75" marker-end="url(#a16a34a)"><title>u_alu -&gt; #logic: 32 bits
+  alu_result_o (32)</title></path>
+<path d="M1034.8,558.0 L1069.8,558.0 L1069.8,590.3 L1104.8,590.3" fill="none" stroke="#16a34a" stroke-opacity="0.75" stroke-width="2.10" marker-end="url(#a16a34a)"><title>u_alu_control -&gt; u_alu: 4 bits
+  alu_ctrl_o (4)</title></path>
+<path d="M698.4,610.5 L782.6,610.5 L782.6,629.0 L866.8,629.0" fill="none" stroke="#2563eb" stroke-opacity="0.75" stroke-width="5.16" marker-end="url(#a2563eb)"><title>#logic -&gt; #logic: 189 bits
+  PC_id_exe_o (32)
+  imm_id_exe_o (32)
+  instr_id_exe_o (32)
+  rs1_id_exe_o (32)
+  rs2_id_exe_o (32)
+  rs1_addr_id_exe_o (5)
+  rs2_addr_id_exe_o (5)
+  write_reg_id_exe_o (5)
+  funct3_id_exe_o (3)
+  ctrl_alu_a_src_id_exe_o (2)
+  ctrl_alu_b_src_id_exe_o (2)
+  ctrl_branch_id_exe_o (1)
+  ctrl_jal_id_exe_o (1)
+  ctrl_jalr_id_exe_o (1)
+  ctrl_mem_read_id_exe_o (1)
+  ctrl_mem_write_id_exe_o (1)
+  ctrl_write_reg_id_exe_o (1)
+  valid_id_exe_o (1)</title></path>
+<path d="M698.4,597.0 L757.4,597.0 L757.4,558.0 L816.4,558.0" fill="none" stroke="#2563eb" stroke-opacity="0.75" stroke-width="2.42" marker-end="url(#a2563eb)"><title>#logic -&gt; u_alu_control: 6 bits
+  funct3_id_exe_o (3)
+  ctrl_alu_op_id_exe_o (2)
+  funct7_5_id_exe_o (1)</title></path>
+<path d="M621.0,624.0 L621.0,663.0 L379.6,663.0 L379.6,649.0" fill="none" stroke="#2563eb" stroke-opacity="0.75" stroke-width="2.83" marker-end="url(#a2563eb)"><title>#logic -&gt; u_reg_file: 10 bits
+  read_reg1 (5)
+  read_reg2 (5)</title></path>
+<path d="M698.4,583.5 L857.2,583.5 L857.2,356.0 L1016.0,356.0" fill="none" stroke="#2563eb" stroke-opacity="0.75" stroke-width="1.00" stroke-dasharray="4 3" marker-end="url(#a2563eb)"><title>#logic -&gt; u_fetch_queue: 1 bits
+  ready_o (1)</title></path>
+<path d="M525.2,565.0 L560.2,565.0 L560.2,588.0 L595.2,588.0" fill="none" stroke="#2563eb" stroke-opacity="0.75" stroke-width="3.09" marker-end="url(#a2563eb)"><title>u_control_unit -&gt; #logic: 14 bits
+  alu_a_src_o (2)
+  alu_b_src_o (2)
+  alu_op_o (2)
+  branch_o (1)
+  jal_o (1)
+  jalr_o (1)
+  mem_read_o (1)
+  mem_write_o (1)
+  reg_write_o (1)
+  rs1_used_o (1)
+  rs2_used_o (1)</title></path>
+<path d="M496.4,629.0 L545.8,629.0 L545.8,606.0 L595.2,606.0" fill="none" stroke="#2563eb" stroke-opacity="0.75" stroke-width="4.30" marker-end="url(#a2563eb)"><title>u_reg_file -&gt; #logic: 64 bits
+  read_data1_o (32)
+  read_data2_o (32)</title></path>
+<path d="M1506.0,605.7 L1539.7,605.7 L1539.7,1103.5 L1573.4,1103.5" fill="none" stroke="#d97706" stroke-opacity="0.75" stroke-width="3.59" marker-end="url(#ad97706)"><title>u_mem_access -&gt; #logic: 26 bits
+  dmem_wdata_o (16)
+  dmem_addr_o (10)</title></path>
+<path d="M1370.0,619.0 L1370.0,1008.0 L1008.2,1008.0 L1008.2,994.0" fill="none" stroke="#d97706" stroke-opacity="0.75" stroke-width="2.65" marker-end="url(#ad97706)"><title>u_mem_access -&gt; #logic: 8 bits
+  dmem_be_o (4)
+  dmem_addr_o (2)
+  dmem_re_o (1)
+  dmem_we_o (1)</title></path>
+<path d="M1336.0,619.0 L1336.0,676.0 L937.4,676.0 L937.4,656.0" fill="none" stroke="#d97706" stroke-opacity="0.75" stroke-width="3.77" marker-end="url(#ad97706)"><title>u_mem_access -&gt; #logic: 33 bits
+  reg_out_mem_wb_o (32)
+  ctrl_mem_read_mem_wb_o (1)</title></path>
+<path d="M1506.0,592.3 L1541.0,592.3 L1576.0,592.3" fill="none" stroke="#d97706" stroke-opacity="0.75" stroke-width="3.98" marker-end="url(#ad97706)"><title>u_mem_access -&gt; u_write_back: 43 bits
+  reg_out_mem_wb_o (32)
+  write_reg_mem_wb_o (5)
+  funct3_mem_wb_o (3)
+  ctrl_mem_read_mem_wb_o (1)
+  ctrl_write_reg_mem_wb_o (1)
+  valid_mem_wb_o (1)</title></path>
+<path d="M1404.0,619.0 L1404.0,896.0 L1077.0,896.0 L1077.0,882.0" fill="none" stroke="#d97706" stroke-opacity="0.75" stroke-width="4.04" marker-end="url(#ad97706)"><title>u_mem_access -&gt; ram1: 46 bits
+  dmem_wdata_o (32)
+  dmem_addr_o (14)</title></path>
+<path d="M1438.0,619.0 L1438.0,627.0 L1087.6,627.0 L1087.6,194.0" fill="none" stroke="#d97706" stroke-opacity="0.75" stroke-width="3.09" marker-end="url(#ad97706)"><title>u_mem_access -&gt; rom1: 14 bits
+  dmem_addr_o (14)</title></path>
+<path d="M1472.0,619.0 L1472.0,910.5 L1508.2,910.5 L1508.2,1202.0" fill="none" stroke="#d97706" stroke-opacity="0.75" stroke-width="3.75" marker-end="url(#ad97706)"><title>u_mem_access -&gt; vga_memory1: 32 bits
+  dmem_wdata_o (32)</title></path>
+<path d="M1712.0,619.0 L1712.0,664.0 L960.9,664.0 L960.9,656.0" fill="none" stroke="#d97706" stroke-opacity="0.75" stroke-width="2.42" marker-end="url(#ad97706)"><title>u_write_back -&gt; #logic: 6 bits
+  write_reg_wb_id_o (5)
+  ctrl_write_reg_wb_id_o (1)</title></path>
+<path d="M1644.0,619.0 L1644.0,657.0 L438.0,657.0 L438.0,649.0" fill="none" stroke="#d97706" stroke-opacity="0.75" stroke-width="3.89" marker-end="url(#ad97706)"><title>u_write_back -&gt; u_reg_file: 38 bits
+  write_data_wb_id_o (32)
+  write_reg_wb_id_o (5)
+  ctrl_write_reg_wb_id_o (1)</title></path>
+<path d="M946.0,347.0 L981.0,347.0 L981.0,338.0 L1016.0,338.0" fill="none" stroke="#16a34a" stroke-opacity="0.75" stroke-width="4.31" marker-end="url(#a16a34a)"><title>u_fetch -&gt; u_fetch_queue: 65 bits
+  push_instr_o (32)
+  push_pc_o (32)
+  push_o (1)</title></path>
+<path d="M858.0,327.0 L858.0,266.5 L960.8,266.5 L960.8,194.0" fill="none" stroke="#16a34a" stroke-opacity="0.75" stroke-width="3.09" marker-end="url(#a16a34a)"><title>u_fetch -&gt; rom1: 14 bits
+  imem_addr_o (14)</title></path>
+<path d="M1125.2,374.0 L1125.2,638.0 L672.6,638.0 L672.6,624.0" fill="none" stroke="#16a34a" stroke-opacity="0.75" stroke-width="4.31" marker-end="url(#a16a34a)"><title>u_fetch_queue -&gt; #logic: 65 bits
+  instr_o (32)
+  pc_o (32)
+  valid_o (1)</title></path>
+<path d="M1070.6,374.0 L1070.6,599.0 L408.8,599.0 L408.8,585.0" fill="none" stroke="#16a34a" stroke-opacity="0.75" stroke-width="3.75" marker-end="url(#a16a34a)"><title>u_fetch_queue -&gt; u_control_unit: 32 bits
+  instr_o (32)</title></path>
+<path d="M1179.8,374.0 L1179.8,388.0 L902.0,388.0 L902.0,367.0" fill="none" stroke="#16a34a" stroke-opacity="0.75" stroke-width="1.00" stroke-dasharray="4 3" marker-end="url(#a16a34a)"><title>u_fetch_queue -&gt; u_fetch: 1 bits
+  full_o (1)</title></path>
+<path d="M1024.2,882.0 L1024.2,911.0 L1024.2,940.0" fill="none" stroke="#2563eb" stroke-opacity="0.75" stroke-width="3.75" marker-end="url(#a2563eb)"><title>ram1 -&gt; #logic: 32 bits
+  r_data_o (32)</title></path>
+<path d="M1045.3,194.0 L1045.3,567.0 L1048.2,567.0 L1048.2,940.0" fill="none" stroke="#2563eb" stroke-opacity="0.75" stroke-width="3.75" marker-end="url(#a2563eb)"><title>rom1 -&gt; #logic: 32 bits
+  r_data_b_o (32)</title></path>
+<path d="M1003.1,194.0 L1003.1,260.5 L902.0,260.5 L902.0,327.0" fill="none" stroke="#2563eb" stroke-opacity="0.75" stroke-width="3.75" marker-end="url(#a2563eb)"><title>rom1 -&gt; u_fetch: 32 bits
+  r_data_o (32)</title></path>
+<path d="M3015.2,553.5 L3076.6,553.5 L3076.6,567.0 L3138.0,567.0" fill="none" stroke="#16a34a" stroke-opacity="0.75" stroke-width="1.00" stroke-dasharray="4 3" marker-end="url(#a16a34a)"><title>#logic -&gt; HS_o: 1 bits
+  HS_o (1)</title></path>
+<path d="M3015.2,567.0 L3082.6,567.0 L3082.6,603.0 L3138.0,603.0" fill="none" stroke="#16a34a" stroke-opacity="0.75" stroke-width="1.00" stroke-dasharray="4 3" marker-end="url(#a16a34a)"><title>#logic -&gt; VS_o: 1 bits
+  VS_o (1)</title></path>
+<path d="M3015.2,580.5 L3062.2,580.5 L3062.2,639.0 L3109.2,639.0" fill="none" stroke="#16a34a" stroke-opacity="0.75" stroke-width="2.97" marker-end="url(#a16a34a)"><title>#logic -&gt; colour_out_o: 12 bits
+  colour_out_o (12)</title></path>
+<path d="M2945.6,594.0 L2945.6,1276.0 L1727.4,1276.0 L1727.4,1256.0" fill="none" stroke="#16a34a" stroke-opacity="0.75" stroke-width="3.42" marker-end="url(#a16a34a)"><title>#logic -&gt; vga_memory1: 21 bits
+  x_o (11)
+  y_o (10)</title></path>
+<path d="M2114.0,567.0 L2149.0,567.0 L2184.0,567.0" fill="none" stroke="#16a34a" stroke-opacity="0.75" stroke-width="1.00" stroke-dasharray="4 3" marker-end="url(#a16a34a)"><title>counter_25 -&gt; counter_horz: 1 bits
+  trig_o (1)</title></path>
+<path d="M2460.0,558.0 L2668.0,558.0 L2668.0,553.5 L2876.0,553.5" fill="none" stroke="#16a34a" stroke-opacity="0.75" stroke-width="2.90" marker-end="url(#a16a34a)"><title>counter_horz -&gt; #logic: 11 bits
+  count_o (11)</title></path>
+<path d="M2460.0,576.0 L2495.0,576.0 L2495.0,567.0 L2530.0,567.0" fill="none" stroke="#16a34a" stroke-opacity="0.75" stroke-width="1.00" stroke-dasharray="4 3" marker-end="url(#a16a34a)"><title>counter_horz -&gt; counter_vert: 1 bits
+  trig_o (1)</title></path>
+<path d="M2806.0,567.0 L2841.0,567.0 L2876.0,567.0" fill="none" stroke="#16a34a" stroke-opacity="0.75" stroke-width="2.83" marker-end="url(#a16a34a)"><title>counter_vert -&gt; #logic: 10 bits
+  count_o (10)</title></path>
+<path d="M2668.0,594.0 L2668.0,1270.0 L1508.2,1270.0 L1508.2,1256.0" fill="none" stroke="#16a34a" stroke-opacity="0.75" stroke-width="1.00" stroke-dasharray="4 3" marker-end="url(#a16a34a)"><title>counter_vert -&gt; vga_memory1: 1 bits
+  trig_o (1)</title></path>
+<path d="M1946.6,1229.0 L2411.3,1229.0 L2411.3,580.5 L2876.0,580.5" fill="none" stroke="#64748b" stroke-opacity="0.75" stroke-width="2.97" marker-end="url(#a64748b)"><title>vga_memory1 -&gt; #logic: 12 bits
+  colour_out_o (12)</title></path>
+<g><title>top/core1/cpu1/u_frontend/u_fetch</title><rect x="814.0" y="327.0" width="132.0" height="40.0" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.2"/>
+<text x="880.0" y="352.0" text-anchor="middle"><tspan font-weight="bold">u_fetch</tspan><tspan fill="#475569"> : fetch</tspan></text>
+</g>
+<g><title>top/core1/cpu1/u_frontend/u_fetch_queue</title><rect x="1016.0" y="320.0" width="218.4" height="54.0" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.2"/>
+<text x="1125.2" y="345.0" text-anchor="middle"><tspan font-weight="bold">u_fetch_queue</tspan><tspan fill="#475569"> : fetch_queue</tspan></text>
+<text x="1125.2" y="360.0" text-anchor="middle" fill="#64748b" font-size="11">#(DEPTH=4)</text>
+</g>
+<g><title>top/core1/cpu1/u_backend/u_issue/u_control_unit</title><rect x="292.4" y="545.0" width="232.8" height="40.0" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.2"/>
+<text x="408.8" y="570.0" text-anchor="middle"><tspan font-weight="bold">u_control_unit</tspan><tspan fill="#475569"> : control_unit</tspan></text>
+</g>
+<g><title>top/core1/cpu1/u_backend/u_issue/u_reg_file</title><rect x="321.2" y="609.0" width="175.2" height="40.0" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.2"/>
+<text x="408.8" y="634.0" text-anchor="middle"><tspan font-weight="bold">u_reg_file</tspan><tspan fill="#475569"> : reg_file</tspan></text>
+</g>
+<g><title>top/core1/cpu1/u_backend/u_issue/#logic</title><rect x="595.2" y="570.0" width="103.2" height="54.0" rx="6" fill="#ffffff" stroke="#2563eb" stroke-width="1.2" stroke-dasharray="5 3"/>
+<text x="646.8" y="595.0" text-anchor="middle" font-style="italic">issue logic</text>
+<text x="646.8" y="610.0" text-anchor="middle" fill="#64748b" font-size="11">192 FF</text>
+</g>
+<g><title>top/core1/cpu1/u_backend/u_execute/u_alu_control</title><rect x="816.4" y="538.0" width="218.4" height="40.0" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.2"/>
+<text x="925.6" y="563.0" text-anchor="middle"><tspan font-weight="bold">u_alu_control</tspan><tspan fill="#475569"> : alu_control</tspan></text>
+</g>
+<g><title>top/core1/cpu1/u_backend/u_execute/u_alu</title><rect x="1104.8" y="577.0" width="103.2" height="40.0" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.2"/>
+<text x="1156.4" y="602.0" text-anchor="middle"><tspan font-weight="bold">u_alu</tspan><tspan fill="#475569"> : alu</tspan></text>
+</g>
+<g><title>top/core1/cpu1/u_backend/u_execute/#logic</title><rect x="866.8" y="602.0" width="117.6" height="54.0" rx="6" fill="#ffffff" stroke="#16a34a" stroke-width="1.2" stroke-dasharray="5 3"/>
+<text x="925.6" y="627.0" text-anchor="middle" font-style="italic">execute logic</text>
+<text x="925.6" y="642.0" text-anchor="middle" fill="#64748b" font-size="11">204 FF</text>
+</g>
+<g><title>top/core1/cpu1/u_backend/u_mem_access</title><rect x="1302.0" y="579.0" width="204.0" height="40.0" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.2"/>
+<text x="1404.0" y="604.0" text-anchor="middle"><tspan font-weight="bold">u_mem_access</tspan><tspan fill="#475569"> : mem_access</tspan></text>
+</g>
+<g><title>top/core1/cpu1/u_backend/u_write_back</title><rect x="1576.0" y="579.0" width="204.0" height="40.0" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.2"/>
+<text x="1678.0" y="604.0" text-anchor="middle"><tspan font-weight="bold">u_write_back</tspan><tspan fill="#475569"> : write_back</tspan></text>
+</g>
+<g><title>top/core1/rom1</title><rect x="918.6" y="140.0" width="211.2" height="54.0" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.2"/>
+<text x="1024.2" y="165.0" text-anchor="middle"><tspan font-weight="bold">rom1</tspan><tspan fill="#475569"> : rom</tspan></text>
+<text x="1024.2" y="180.0" text-anchor="middle" fill="#64748b" font-size="11">#(INIT_FILE=&quot;mem/rom.mem&quot;)</text>
+</g>
+<g><title>top/core1/ram1</title><rect x="918.6" y="828.0" width="211.2" height="54.0" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.2"/>
+<text x="1024.2" y="853.0" text-anchor="middle"><tspan font-weight="bold">ram1</tspan><tspan fill="#475569"> : ram</tspan></text>
+<text x="1024.2" y="868.0" text-anchor="middle" fill="#64748b" font-size="11">#(INIT_FILE=&quot;mem/ram.mem&quot;)</text>
+</g>
+<g><title>top/core1/#logic</title><rect x="976.2" y="940.0" width="96.0" height="54.0" rx="6" fill="#ffffff" stroke="#2563eb" stroke-width="1.2" stroke-dasharray="5 3"/>
+<text x="1024.2" y="965.0" text-anchor="middle" font-style="italic">core logic</text>
+<text x="1024.2" y="980.0" text-anchor="middle" fill="#64748b" font-size="11">2 FF</text>
+</g>
+<g><title>top/vga_driver1/counter_25</title><rect x="1946.0" y="540.0" width="168.0" height="54.0" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.2"/>
+<text x="2030.0" y="565.0" text-anchor="middle"><tspan font-weight="bold">counter_25</tspan><tspan fill="#475569"> : counter</tspan></text>
+<text x="2030.0" y="580.0" text-anchor="middle" fill="#64748b" font-size="11">#(WIDTH=1,MAX=1)</text>
+</g>
+<g><title>top/vga_driver1/counter_horz</title><rect x="2184.0" y="540.0" width="276.0" height="54.0" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.2"/>
+<text x="2322.0" y="565.0" text-anchor="middle"><tspan font-weight="bold">counter_horz</tspan><tspan fill="#475569"> : counter</tspan></text>
+<text x="2322.0" y="580.0" text-anchor="middle" fill="#64748b" font-size="11">#(WIDTH=11,MAX=Horz_BackPorchEnd-1)</text>
+</g>
+<g><title>top/vga_driver1/counter_vert</title><rect x="2530.0" y="540.0" width="276.0" height="54.0" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.2"/>
+<text x="2668.0" y="565.0" text-anchor="middle"><tspan font-weight="bold">counter_vert</tspan><tspan fill="#475569"> : counter</tspan></text>
+<text x="2668.0" y="580.0" text-anchor="middle" fill="#64748b" font-size="11">#(WIDTH=10,MAX=Vert_BackPorchEnd-1)</text>
+</g>
+<g><title>top/vga_driver1/#logic</title><rect x="2876.0" y="540.0" width="139.2" height="54.0" rx="6" fill="#ffffff" stroke="#16a34a" stroke-width="1.2" stroke-dasharray="5 3"/>
+<text x="2945.6" y="565.0" text-anchor="middle" font-style="italic">vga_driver logic</text>
+<text x="2945.6" y="580.0" text-anchor="middle" fill="#64748b" font-size="11">17 FF</text>
+</g>
+<g><title>top/vga_memory1</title><rect x="1289.0" y="1202.0" width="657.6" height="54.0" rx="6" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/>
+<text x="1617.8" y="1227.0" text-anchor="middle"><tspan font-weight="bold">vga_memory1</tspan><tspan fill="#475569"> : vga_memory</tspan></text>
+<text x="1617.8" y="1242.0" text-anchor="middle" fill="#64748b" font-size="11">#(DISPLAY_WIDTH=DISPLAY_WIDTH/DISPLAY_SCALE,DISPLAY_HEIGHT=DISPLAY_HEIGHT/DISPLAY_SCALE)</text>
+</g>
+<g><title>top/#logic</title><rect x="1573.4" y="1090.0" width="88.8" height="54.0" rx="6" fill="#ffffff" stroke="#64748b" stroke-width="1.2" stroke-dasharray="5 3"/>
+<text x="1617.8" y="1115.0" text-anchor="middle" font-style="italic">top logic</text>
+<text x="1617.8" y="1130.0" text-anchor="middle" fill="#64748b" font-size="11">90 FF</text>
+</g>
+<g><rect x="37.6" y="1104.0" width="67.2" height="26.0" rx="13.0" fill="#f1f5f9" stroke="#475569"/><text x="71.2" y="1121.0" text-anchor="middle">btns_i</text></g>
+<g><rect x="3134.4" y="1104.0" width="60.0" height="26.0" rx="13.0" fill="#f1f5f9" stroke="#475569"/><text x="3164.4" y="1121.0" text-anchor="middle">led_o</text></g>
+<g><rect x="3109.2" y="626.0" width="110.4" height="26.0" rx="13.0" fill="#f1f5f9" stroke="#475569"/><text x="3164.4" y="643.0" text-anchor="middle">colour_out_o</text></g>
+<g><rect x="3138.0" y="554.0" width="52.8" height="26.0" rx="13.0" fill="#f1f5f9" stroke="#475569"/><text x="3164.4" y="571.0" text-anchor="middle">HS_o</text></g>
+<g><rect x="3138.0" y="590.0" width="52.8" height="26.0" rx="13.0" fill="#f1f5f9" stroke="#475569"/><text x="3164.4" y="607.0" text-anchor="middle">VS_o</text></g>
+<text x="1063.8" y="636.0" text-anchor="middle" font-size="9.5" fill="#16a34a" stroke="#ffffff" stroke-width="3" paint-order="stroke">PC, alu_result +10 [204]<title>#logic -&gt; u_mem_access: 204 bits
+  PC_exe_mem_o (32)
+  alu_result_exe_mem_o (32)
+  instr_exe_mem_o (32)
+  next_PC_exe_mem_o (32)
+  rs1_exe_mem_o (32)
+  rs2_exe_mem_o (32)
+  write_reg_exe_mem_o (5)
+  funct3_exe_mem_o (3)
+  ctrl_mem_read_exe_mem_o (1)
+  ctrl_mem_write_exe_mem_o (1)
+  ctrl_write_reg_exe_mem_o (1)
+  valid_exe_mem_o (1)</title></text>
+<text x="757.3" y="608.5" text-anchor="middle" font-size="9.5" fill="#2563eb" stroke="#ffffff" stroke-width="3" paint-order="stroke">PC, imm +16 [189]<title>#logic -&gt; #logic: 189 bits
+  PC_id_exe_o (32)
+  imm_id_exe_o (32)
+  instr_id_exe_o (32)
+  rs1_id_exe_o (32)
+  rs2_id_exe_o (32)
+  rs1_addr_id_exe_o (5)
+  rs2_addr_id_exe_o (5)
+  write_reg_id_exe_o (5)
+  funct3_id_exe_o (3)
+  ctrl_alu_a_src_id_exe_o (2)
+  ctrl_alu_b_src_id_exe_o (2)
+  ctrl_branch_id_exe_o (1)
+  ctrl_jal_id_exe_o (1)
+  ctrl_jalr_id_exe_o (1)
+  ctrl_mem_read_id_exe_o (1)
+  ctrl_mem_write_id_exe_o (1)
+  ctrl_write_reg_id_exe_o (1)
+  valid_id_exe_o (1)</title></text>
+<text x="963.5" y="345.0" text-anchor="middle" font-size="9.5" fill="#16a34a" stroke="#ffffff" stroke-width="3" paint-order="stroke">push_instr, push_pc +1 [65]<title>u_fetch -&gt; u_fetch_queue: 65 bits
+  push_instr_o (32)
+  push_pc_o (32)
+  push_o (1)</title></text>
+<text x="808.4" y="636.0" text-anchor="middle" font-size="9.5" fill="#16a34a" stroke="#ffffff" stroke-width="3" paint-order="stroke">instr, pc +1 [65]<title>u_fetch_queue -&gt; #logic: 65 bits
+  instr_o (32)
+  pc_o (32)
+  valid_o (1)</title></text>
+<text x="1074.7" y="601.7" text-anchor="middle" font-size="9.5" fill="#16a34a" stroke="#ffffff" stroke-width="3" paint-order="stroke">alu_in1, alu_in2 [64]<title>#logic -&gt; u_alu: 64 bits
+  alu_in1 (32)
+  alu_in2 (32)</title></text>
+<text x="570.5" y="604.0" text-anchor="middle" font-size="9.5" fill="#2563eb" stroke="#ffffff" stroke-width="3" paint-order="stroke">read_data1, read_data2 [64]<title>u_reg_file -&gt; #logic: 64 bits
+  read_data1_o (32)
+  read_data2_o (32)</title></text>
+<text x="1240.5" y="894.0" text-anchor="middle" font-size="9.5" fill="#d97706" stroke="#ffffff" stroke-width="3" paint-order="stroke">dmem_wdata, dmem_addr [46]<title>u_mem_access -&gt; ram1: 46 bits
+  dmem_wdata_o (32)
+  dmem_addr_o (14)</title></text>
+<text x="1523.5" y="590.3" text-anchor="middle" font-size="9.5" fill="#d97706" stroke="#ffffff" stroke-width="3" paint-order="stroke">reg_out, write_reg +4 [43]<title>u_mem_access -&gt; u_write_back: 43 bits
+  reg_out_mem_wb_o (32)
+  write_reg_mem_wb_o (5)
+  funct3_mem_wb_o (3)
+  ctrl_mem_read_mem_wb_o (1)
+  ctrl_write_reg_mem_wb_o (1)
+  valid_mem_wb_o (1)</title></text>
+<text x="1282.2" y="655.0" text-anchor="middle" font-size="9.5" fill="#d97706" stroke="#ffffff" stroke-width="3" paint-order="stroke">write_data, write_reg +1 [38]<title>u_write_back -&gt; u_reg_file: 38 bits
+  write_data_wb_id_o (32)
+  write_reg_wb_id_o (5)
+  ctrl_write_reg_wb_id_o (1)</title></text>
+<text x="891.8" y="482.5" text-anchor="middle" font-size="9.5" fill="#16a34a" stroke="#ffffff" stroke-width="3" paint-order="stroke">target, resolve_valid +1 [34]<title>#logic -&gt; u_fetch: 34 bits
+  target (32)
+  resolve_valid_o (1)
+  taken (1)</title></text>
+<text x="1136.7" y="674.0" text-anchor="middle" font-size="9.5" fill="#d97706" stroke="#ffffff" stroke-width="3" paint-order="stroke">reg_out, ctrl_mem_read [33]<title>u_mem_access -&gt; #logic: 33 bits
+  reg_out_mem_wb_o (32)
+  ctrl_mem_read_mem_wb_o (1)</title></text>
+<text x="1321.6" y="1156.0" text-anchor="middle" font-size="9.5" fill="#64748b" stroke="#ffffff" stroke-width="3" paint-order="stroke">bus_rdata [32]<title>#logic -&gt; #logic: 32 bits
+  bus_rdata_q (32)</title></text>
+<text x="1198.1" y="956.0" text-anchor="middle" font-size="9.5" fill="#2563eb" stroke="#ffffff" stroke-width="3" paint-order="stroke">dmem_rdata [32]<title>#logic -&gt; u_write_back: 32 bits
+  dmem_rdata (32)</title></text>
+<text x="986.6" y="668.0" text-anchor="middle" font-size="9.5" fill="#16a34a" stroke="#ffffff" stroke-width="3" paint-order="stroke">alu_result [32]<title>u_alu -&gt; #logic: 32 bits
+  alu_result_o (32)</title></text>
+<text x="1490.1" y="908.5" text-anchor="middle" font-size="9.5" fill="#d97706" stroke="#ffffff" stroke-width="3" paint-order="stroke">dmem_wdata [32]<title>u_mem_access -&gt; vga_memory1: 32 bits
+  dmem_wdata_o (32)</title></text>
+<text x="739.7" y="597.0" text-anchor="middle" font-size="9.5" fill="#16a34a" stroke="#ffffff" stroke-width="3" paint-order="stroke">instr [32]<title>u_fetch_queue -&gt; u_control_unit: 32 bits
+  instr_o (32)</title></text>
+<text x="1060.1" y="900.0" text-anchor="middle" font-size="9.5" fill="#2563eb" stroke="#ffffff" stroke-width="3" paint-order="stroke">r_data [32]<title>ram1 -&gt; #logic: 32 bits
+  r_data_o (32)</title></text>
+<text x="1087.0" y="384.0" text-anchor="middle" font-size="9.5" fill="#2563eb" stroke="#ffffff" stroke-width="3" paint-order="stroke">r_data_b [32]<title>rom1 -&gt; #logic: 32 bits
+  r_data_b_o (32)</title></text>
+<text x="952.5" y="258.5" text-anchor="middle" font-size="9.5" fill="#2563eb" stroke="#ffffff" stroke-width="3" paint-order="stroke">r_data [32]<title>rom1 -&gt; u_fetch: 32 bits
+  r_data_o (32)</title></text>
+<text x="1619.1" y="858.1" text-anchor="middle" font-size="9.5" fill="#d97706" stroke="#ffffff" stroke-width="3" paint-order="stroke">dmem_wdata, dmem_addr [26]<title>u_mem_access -&gt; #logic: 26 bits
+  dmem_wdata_o (16)
+  dmem_addr_o (10)</title></text>
+<text x="2336.5" y="1274.0" text-anchor="middle" font-size="9.5" fill="#16a34a" stroke="#ffffff" stroke-width="3" paint-order="stroke">x, y [21]<title>#logic -&gt; vga_memory1: 21 bits
+  x_o (11)
+  y_o (10)</title></text>
+<text x="2030.2" y="1115.0" text-anchor="middle" font-size="9.5" fill="#64748b" stroke="#ffffff" stroke-width="3" paint-order="stroke">led [16]<title>#logic -&gt; led_o: 16 bits
+  led_o (16)</title></text>
+<text x="542.7" y="563.0" text-anchor="middle" font-size="9.5" fill="#2563eb" stroke="#ffffff" stroke-width="3" paint-order="stroke">alu_a_src, alu_b_src +9 [14]<title>u_control_unit -&gt; #logic: 14 bits
+  alu_a_src_o (2)
+  alu_b_src_o (2)
+  alu_op_o (2)
+  branch_o (1)
+  jal_o (1)
+  jalr_o (1)
+  mem_read_o (1)
+  mem_write_o (1)
+  reg_write_o (1)
+  rs1_used_o (1)
+  rs2_used_o (1)</title></text>
+<text x="1132.2" y="414.0" text-anchor="middle" font-size="9.5" fill="#d97706" stroke="#ffffff" stroke-width="3" paint-order="stroke">dmem_addr [14]<title>u_mem_access -&gt; rom1: 14 bits
+  dmem_addr_o (14)</title></text>
+<text x="873.4" y="264.5" text-anchor="middle" font-size="9.5" fill="#16a34a" stroke="#ffffff" stroke-width="3" paint-order="stroke">imem_addr [14]<title>u_fetch -&gt; rom1: 14 bits
+  imem_addr_o (14)</title></text>
+<text x="3085.7" y="637.0" text-anchor="middle" font-size="9.5" fill="#16a34a" stroke="#ffffff" stroke-width="3" paint-order="stroke">colour_out [12]<title>#logic -&gt; colour_out_o: 12 bits
+  colour_out_o (12)</title></text>
+<text x="2179.0" y="1227.0" text-anchor="middle" font-size="9.5" fill="#64748b" stroke="#ffffff" stroke-width="3" paint-order="stroke">colour_out [12]<title>vga_memory1 -&gt; #logic: 12 bits
+  colour_out_o (12)</title></text>
+<text x="2491.2" y="556.0" text-anchor="middle" font-size="9.5" fill="#16a34a" stroke="#ffffff" stroke-width="3" paint-order="stroke">count [11]<title>counter_horz -&gt; #logic: 11 bits
+  count_o (11)</title></text>
+<text x="500.3" y="661.0" text-anchor="middle" font-size="9.5" fill="#2563eb" stroke="#ffffff" stroke-width="3" paint-order="stroke">read_reg1, read_reg2 [10]<title>#logic -&gt; u_reg_file: 10 bits
+  read_reg1 (5)
+  read_reg2 (5)</title></text>
+<text x="2835.8" y="565.0" text-anchor="middle" font-size="9.5" fill="#16a34a" stroke="#ffffff" stroke-width="3" paint-order="stroke">count [10]<title>counter_vert -&gt; #logic: 10 bits
+  count_o (10)</title></text>
+<text x="768.6" y="668.0" text-anchor="middle" font-size="9.5" fill="#16a34a" stroke="#ffffff" stroke-width="3" paint-order="stroke">write_reg, ctrl_mem_read +2 [8]<title>#logic -&gt; #logic: 8 bits
+  write_reg_exe_mem_o (5)
+  ctrl_mem_read_exe_mem_o (1)
+  ctrl_write_reg_exe_mem_o (1)
+  valid_exe_mem_o (1)</title></text>
+<text x="1189.1" y="1006.0" text-anchor="middle" font-size="9.5" fill="#d97706" stroke="#ffffff" stroke-width="3" paint-order="stroke">dmem_be, dmem_addr +2 [8]<title>u_mem_access -&gt; #logic: 8 bits
+  dmem_be_o (4)
+  dmem_addr_o (2)
+  dmem_re_o (1)
+  dmem_we_o (1)</title></text>
+<text x="1197.5" y="974.0" text-anchor="middle" font-size="9.5" fill="#2563eb" stroke="#ffffff" stroke-width="3" paint-order="stroke">bus_be, bus_re +1 [6]<title>#logic -&gt; #logic: 6 bits
+  bus_be_o (4)
+  bus_re_o (1)
+  bus_we_o (1)</title></text>
+<text x="727.9" y="595.0" text-anchor="middle" font-size="9.5" fill="#2563eb" stroke="#ffffff" stroke-width="3" paint-order="stroke">funct3, ctrl_alu_op +1 [6]<title>#logic -&gt; u_alu_control: 6 bits
+  funct3_id_exe_o (3)
+  ctrl_alu_op_id_exe_o (2)
+  funct7_5_id_exe_o (1)</title></text>
+<text x="1486.7" y="662.0" text-anchor="middle" font-size="9.5" fill="#d97706" stroke="#ffffff" stroke-width="3" paint-order="stroke">write_reg, ctrl_write_reg [6]<title>u_write_back -&gt; #logic: 6 bits
+  write_reg_wb_id_o (5)
+  ctrl_write_reg_wb_id_o (1)</title></text>
+<text x="1206.2" y="1128.5" text-anchor="middle" font-size="9.5" fill="#475569" stroke="#ffffff" stroke-width="3" paint-order="stroke">btns [5]<title>btns_i -&gt; #logic: 5 bits
+  btns_i (5)</title></text>
+<text x="985.8" y="909.0" text-anchor="middle" font-size="9.5" fill="#2563eb" stroke="#ffffff" stroke-width="3" paint-order="stroke">be [4]<title>#logic -&gt; ram1: 4 bits
+  be_i (4)</title></text>
+<text x="1108.6" y="571.2" text-anchor="middle" font-size="9.5" fill="#16a34a" stroke="#ffffff" stroke-width="3" paint-order="stroke">alu_ctrl [4]<title>u_alu_control -&gt; u_alu: 4 bits
+  alu_ctrl_o (4)</title></text>
+</svg>

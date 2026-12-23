@@ -16,3 +16,5 @@
 /.vscode
 xsim.dir
 /**/__pycache__
+/formal/stages*/
+/ext/coremark/

@@ -12,6 +12,7 @@
 
 `define ALU_OP_MEM  2'b00
 `define ALU_OP_BEQ  2'b01
-`define ALU_OP_MATH 2'b10
+`define ALU_OP_MATH  2'b10 // R-type
+`define ALU_OP_MATHI 2'b11 // I-type
 
 
